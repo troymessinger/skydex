@@ -79,8 +79,8 @@ known_check:
   sources:
     - "Skydex findings (main at c301e218, text search for technetium, promethium, fissile, nuclear waste, Przybylski, HD 101065): no entry searches stellar spectra for Tc, Pm, Th or U as a technosignature. Related: rare-earth-rich Ap stars in GALAH (galah-dr4-four-przybylski-star-analogs, galah-dr4-seven-przybylski-star-analogs, bps-cs-22959-0126-and-ree-ap-r2-survey), which are natural look-alikes, and laser-line searches of ESO spectra (eso-espresso-harps-40star-laser-limits, eso-keplerian-orbital-laser-1001-spectra), which look for emission rather than absorption"
     - "Literature known to us: Tc in AGB/S stars (e.g. Little, Little-Marenin & Bauer 1987; Uttenthaler et al. 2007); Przybylski's star Pm/actinide claims (Cowley et al. 2004; Fivet et al. 2007) and the 2023 re-analysis (arXiv:2304.13623) finding every tested Pm line blended; Whitmire & Wright (1980) proposed fissile-waste dumping into stars as a technosignature"
-    - "arXiv:2308.04479 re-examines technetium in Przybylski's star; Fields & Goodman 2025 (arXiv:2508.08628) searched HARPS archive spectra of 2,821 stars for laser lines, not for elements; arXiv:2612.32630 (December 2026) discusses polluting one's own star as a beacon (found by title, not read)"
-  result: "We know of no published survey-scale search of high-resolution archival spectra for unexplained Tc, Pm or actinide lines. This was a quick literature check, not a full review."
+    - "arXiv:2308.04479 re-examines technetium in Przybylski's star; Fields & Goodman 2025 (arXiv:2508.08628) searched HARPS archive spectra of 2,821 stars for laser lines, not for elements; Guillochon 2026 (arXiv:2612.32630, preprint of 19 December) models technetium beacons and reports no Tc in archival spectra of 222 stars"
+  result: "Guillochon (2026) checked 222 stars for Tc, so this is not the first such check. We know of no published search of thousands of high-resolution archival spectra for unexplained Tc, Pm or actinide lines. This was a quick literature check, not a full review."
 
 reported_to: "not yet"
 ---
@@ -114,4 +114,4 @@ The counts, limits and injection fractions are computed directly by the pipeline
 - A model-atmosphere analysis of the 11 odd-everywhere stars with element passes, and of Przybylski's star with the same twins.
 
 ## Corrections
-- **2026-12-23:** 368 of the 4,800 targets, named "Tycho" in the archive, are spectra of the Moon, not stars; 332 of them had been scored. At most 4,259 stars were scored. About 12 of the Moon spectra are in the limits, so the percentages barely change. The completeness figures averaged two very different groups: narrow-lined stars (over 90 % for Tc and Th) and broad-lined stars (near zero). 115 stars were measured with a wrong velocity and need re-measuring.
+- **2026-12-23:** 368 of the 4,800 targets, named "Tycho" in the archive, are spectra of the Moon, not stars; 332 of them had been scored. At most 4,259 stars were scored. About 12 of the Moon spectra are in the limits, so the percentages barely change. The completeness figures averaged two very different groups: narrow-lined stars (over 90 % for Tc and Th) and broad-lined stars (near zero). 115 stars were measured with a wrong velocity and need re-measuring. Guillochon (2026), who found no Tc in archival spectra of 222 stars, is now cited.

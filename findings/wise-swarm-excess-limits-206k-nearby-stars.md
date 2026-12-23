@@ -82,6 +82,7 @@ known_check:
     - "Skydex findings: hz-hosts-300k-hephaistos-f, spherex-hephaistos, roman-wise-infrared-excess-dimming-null"
     - "Literature known to us: Project Hephaistos (Suazo et al. 2022, 2024), Gaia+2MASS+WISE search of ~5 million stars, 7 M-dwarf candidates. JWST has since shown that two of them lie in front of background galaxies (Zackrisson et al. 2026, arXiv:2607.09460); the excess of the others has no agreed explanation (Korn et al. 2026, arXiv:2607.25701)"
     - "Suazo et al. 2022 (MNRAS, 10.1093/mnras/stac280) already set limits for partial Dyson spheres on about 266,000 stars within 100 pc: about 6.6e-3 at f = 0.1, 1.9e-4 at 0.5 and 1.8e-5 at 0.9 (300 K). For large f those are much stronger than ours"
+    - "Other large infrared-excess searches: Contardo & Hogg 2024 (AJ, 10.3847/1538-3881/ad6b90; 53 stars out of 4.9 million) and Mizuki et al. 2024 (arXiv:2404.03907; warm debris disks in WISE and Spitzer)"
   result: "Same kind of search as Hephaistos on a smaller, nearer sample. What is new is that the limit treats every unexplained excess as a possible host and calibrates the losses from vetting with control stars, so it stays valid without a person checking every candidate. Quick check, not a full literature review."
 
 reported_to: "not yet"
