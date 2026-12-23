@@ -2,15 +2,8 @@
 id: star-lifting-sibling-limits
 name: Star lifting limits from wide-binary and open-cluster siblings
 batch_count: null
-short_description: No mined star found among 119 wide-binary twin pairs, ~1,800 cluster stars or 6,071 subgiant pairs
-claim: 'A search for stars whose surface chemistry or mass no longer matches the stars born with them (the expected trace of
-  "star lifting", a civilisation mining its own star) finds no [Fe/H] mismatch without an ordinary explanation among 119
-  wide-binary twin pairs (GALAH DR4, APOGEE DR17, Gaia DR3 GSP-Spec) and about 1,800 open-cluster stars compared with
-  same-temperature siblings. Twins agree to 0.04-0.09 dex (robust sigma). Among 6,071 wide pairs within 500 pc that contain a
-  subgiant and a main-sequence star, 81 (1.3 %) are inverted (the main-sequence companion is more massive than the turn-off,
-  which mass loss from the evolved star would cause). That is the level expected from ordinary blue stragglers, and 48 of
-  the 81 show signs of an unresolved companion. So at most ~1.6 % (95 %) of such subgiants can have lost enough mass to
-  fall below their companion.'
+short_description: No confirmed star-lifting anomaly in 119 wide-binary twin pairs and ~1,800 cluster stars; 36 flags remain unvetted
+claim: 'A search for stars whose surface chemistry or mass no longer matches the stars born with them (the expected trace of "star lifting", a civilisation mining its own star) finds no [Fe/H] mismatch without an ordinary explanation among 119 wide-binary twin pairs (GALAH DR4, APOGEE DR17, Gaia DR3 GSP-Spec) and about 1,800 open-cluster stars compared with same-temperature siblings. Twins agree to 0.04-0.09 dex (robust sigma). Among 6,071 wide pairs within 500 pc that contain a subgiant and a main-sequence star, 81 are inverted (the main-sequence companion is more massive than the turn-off, which mass loss from the evolved star would cause). Blue stragglers are a possible cause, and 48 of the 81 show signs of an unresolved companion; the other 33 are unvetted. No limit on mass loss is derived.'
 claim_type: null-result
 kind: technosignature-null-result
 moving: false
@@ -49,7 +42,7 @@ summary_rows:
     value: "2 F-star pairs, 1 Praesepe star"
 
 viewer_data:
-  export_pill: "No mined star found among birth siblings"
+  export_pill: "No confirmed mined star among birth siblings"
   plot:
     mode: scatter
     title: "Empirical main-sequence ridge used for the inverted-pair test (wide binaries within 500 pc)"
@@ -78,10 +71,10 @@ data:
   usage_rules: "Public archive data."
 
 known_check:
-  date: "2026-12-15"
+  date: "2026-12-23"
   sources:
     - "Skydex findings: no entry mentions star lifting or stellar engineering"
-    - "Literature known to us: star lifting proposed by Criswell (1985); wide-binary chemical homogeneity studied for planet engulfment (e.g. Hawkins et al. 2020, Spina et al. 2021); blue stragglers in wide binaries are known"
+    - "Literature known to us: star lifting proposed by Criswell (1985); Scoggins & Kipping 2023 (MNRAS, 10.1093/mnras/stad1617) modelled how star-lifted stars would evolve; wide-binary chemical homogeneity studied for planet engulfment (e.g. Hawkins et al. 2020, Spina et al. 2021); blue stragglers in wide binaries are known"
   result: "We know of no published search for star lifting using sibling chemistry or inverted-evolution pairs. This was a quick check, not a full review."
 
 reported_to: "not yet"
@@ -102,8 +95,8 @@ reported_to: "not yet"
 - Inverted pairs: 109,868 pairs within 500 pc, 6,071 with a subgiant and a main-sequence star, 81 inverted (1.3 %). 48 of the 81 have an unresolved-companion sign.
 
 ## Inferred
-- The binary and cluster tests rule out star lifting that changes surface [Fe/H] by more than ~0.2-0.25 dex in the stars tested. They say nothing about mining that leaves the surface composition unchanged.
-- An inverted fraction of 1.3 % is about the level expected from blue stragglers, which are made by mergers or mass transfer in inner binaries. Counting every inverted pair as possibly mined gives a 95 % Poisson upper limit of ~1.6 % for the fraction of such subgiants that lost enough mass to fall below their companion.
+- The binary and cluster tests rule out star lifting that changes surface [Fe/H] by more than about 0.2-0.45 dex in the binaries, depending on the survey, and at least 0.25 dex in the clusters. They say nothing about mining that leaves the surface composition unchanged.
+- Blue stragglers, which are made by mergers or mass transfer in inner binaries, are a possible cause of the inverted pairs, but their expected rate was not calculated. Only 796 of the 6,071 pairs have a companion bright enough (M_G < 4) that the test could flag them at all, and 81 of those were flagged. No limit on mass loss follows.
 
 ## Confidence
 The counts are computed. The samples are small: spectroscopic surveys cover few wide pairs. The chance-alignment control is too small to use (12 GALAH pairs). The lithium flags and the 33 inverted pairs without a visible mimic have not been checked against the literature. Several of those 33 lie near young star-forming regions, where a pre-main-sequence star mimics a subgiant. No injection test has been run.
@@ -121,4 +114,4 @@ The counts are computed. The samples are small: spectroscopic surveys cover few 
 Code: github.com/troymessinger/technosignature-search (pipeline/track_l/, workflow `star-lifting.yml`, dispatch on main). Results committed in de14b9c: results/track_l/summary.json (attached), candidates.csv and SUMMARY.md. Archive downloads run in GitHub Actions; a re-run queries the archives live.
 
 ## Corrections
-None yet.
+- **2026-12-23:** The 1.6 % limit on mined subgiants is withdrawn. It divided by all 6,071 pairs, but only 796 have a companion bright enough for the test to flag, however much mass the subgiant had lost. "The level expected from ordinary blue stragglers" is also withdrawn, because that rate was never calculated. 33 inverted pairs and 3 lithium flags have not been vetted, so "no mined star found" now reads "no confirmed anomaly". Scoggins & Kipping (2023) are now cited.

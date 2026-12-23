@@ -3,11 +3,7 @@ id: allwise-fully-enclosed-dyson-sphere-null
 name: All-sky AllWISE limits on fully enclosed Dyson spheres
 batch_count: null
 short_description: All-sky WISE search for stars hidden inside cool shells; at most ~1 in 7,000 Sun-like stars within 5.7 kpc
-claim: 'An all-sky AllWISE search for mid-infrared point sources with 200-600 K blackbody colours and no Gaia DR3 or 2MASS
-  counterpart (the signature of a star fully enclosed by a cool shell, which Gaia-based searches cannot find) leaves 63,696
-  unexplained sources and no surviving candidate after vetting the most promising one; counting every unexplained source as
-  possibly real gives order-of-magnitude 95 % upper limits on the fraction of stars that are fully enclosed of about 1.4e-4
-  for Sun-like stars at 200 K (within ~5.7 kpc) and 1e-3 to 1e-2 for M dwarfs.'
+claim: 'An all-sky AllWISE search for mid-infrared point sources with 200-600 K blackbody colours and no Gaia DR3 or 2MASS counterpart (the signature of a star fully enclosed by a cool shell, which Gaia-based searches cannot find) leaves 63,696 unexplained sources. About 100 of the 39,698 clean ones have been vetted, and nearly all of those have an optical counterpart; the rest are unvetted. Counting every unexplained source as possibly real, and assuming the search would find every such shell within reach, gives order-of-magnitude 95 % upper limits on the fraction of stars that are fully enclosed of about 1.4e-4 for Sun-like stars at 200 K (within ~5.7 kpc) and 1e-3 to 1e-2 for M dwarfs. Realistic losses would weaken the 200 K Sun-like limit to roughly 4e-4 to 5e-4.'
 claim_type: null-result
 kind: technosignature-null-result
 moving: false
@@ -44,7 +40,7 @@ summary_rows:
     dim: "reach ~640 pc"
 
 viewer_data:
-  export_pill: "No surviving fully enclosed star candidate, all sky"
+  export_pill: "No confirmed fully enclosed star; most candidates unvetted"
   plot:
     mode: scatter
     title: "95 % upper limit on the fraction of stars fully enclosed by a shell at temperature T"
@@ -82,20 +78,21 @@ data:
   usage_rules: "Public archive data."
 
 known_check:
-  date: "2026-12-13"
+  date: "2026-12-23"
   sources:
     - "Skydex findings: Hephaistos-style searches (hz-hosts-300k-hephaistos-f, spherex-hephaistos, roman-wise-infrared-excess-dimming-null) all start from a Gaia star; no Skydex entry searches for sources with no optical counterpart"
     - "Literature known to us: Project Hephaistos (Suazo et al. 2022, 2024) needs a Gaia star; Hot DOG selection (Eisenhardt et al. 2012) targets W1 > 17.4"
-  result: "We know of no published all-sky search for fully enclosed (no optical counterpart) Dyson spheres in AllWISE. This was a quick literature check, not a full review."
+    - "Carrigan 2009 (ApJ 698, 2075): whole-sky IRAS search for fully and partly cloaked Dyson spheres at 100-600 K, using blackbody fits to low-resolution spectra; 16 weak candidates, most with ordinary explanations; reach about 300 pc for a Sun-like star"
+  result: "Carrigan (2009) made the earlier all-sky search for fully enclosed spheres, with IRAS. We know of no published one that uses AllWISE sources with no optical counterpart. This was a quick literature check, not a full review."
 
 reported_to: "not yet"
 ---
 
 ## Evidence
-- **Selection:** AllWISE W3 and W4 S/N ≥ 5, point-like (ext_flg = 0), clean W3/W4 artefact flags, and loose colours around a 200-600 K blackbody (W3-W4 0.6-2.8, W2-W3 > 2, W1-W2 > 1, non-detections kept as upper limits). Any Gaia DR3 source within 3 arcsec, or a 2MASS detection, rejects a source. One and two blackbodies (150-700 K) plus a power law are fitted to J, H, Ks, W1-W4.
+- **Selection:** AllWISE W3 and W4 S/N ≥ 5, point-like (ext_flg = 0), clean W3/W4 artefact flags, and loose colours around a 200-600 K blackbody (W3-W4 0.6-2.8, W2-W3 > 2, W1-W2 > 1, non-detections kept as upper limits, except that a source undetected in both W1 and W2 can fail the W1-W2 cut). Any Gaia DR3 source within 3 arcsec, or a 2MASS detection, rejects a source. One and two blackbodies (150-700 K) plus a power law are fitted to J, H, Ks, W1-W4.
 - **Mimic flags** (kept but marked): |b| < 5°, clustering (≥ 2 other selected sources within 10 arcmin), WISE variability, blending, Moon contamination, power law preferred, Hot DOG colours.
 - **Sanity check on the population:** the density of clean sources rises from 0.68 per deg² at |b| = 5-10° to ~1.2 per deg² at |b| > 30°. A Galactic population would do the opposite, so the clean sample is dominated by extragalactic sources, as expected.
-- **Vetting:** the 105 brightest clean sources were checked against Legacy Survey DR10; 85 have an optical host. Of the dropouts, the most interesting (WISEA J093730.45+754515.7, b = 36°) was rejected after SPHEREx showed an emission line (see the Skydex entry `wisea-j093730-obscured-agn-candidate`); two near the LMC are likely dusty AGB stars.
+- **Vetting:** results/track_d/vetting.json now holds 127 sources: 100 rejected, 99 of them for a Legacy Survey DR10 match within 2 arcsec, and 27 unvetted. Of the 105 brightest clean sources, 11 were never checked. Of the dropouts, the most interesting (WISEA J093730.45+754515.7, b = 36°) was rejected after SPHEREx showed an emission line (see the Skydex entry `wisea-j093730-obscured-agn-candidate`); two near the LMC are likely dusty AGB stars.
 - **Not done:** no injection of fake shells through the whole pipeline, no known-object recovery test (no real fully enclosed star is known to test against), and no independent second pipeline. The limits are therefore not calibrated for completeness.
 
 ## Measured
@@ -107,10 +104,12 @@ reported_to: "not yet"
 - **Reach:** for each stellar class and shell temperature, the distance at which a fully enclosed star would still pass the W3 and W4 S/N ≥ 5 cuts, assuming the star's whole luminosity is re-emitted as one blackbody. Typical luminosities: M 0.02, K 0.3, G 1.0, F 3.5, A 20 Lsun.
 - **Stars searched:** the number of disc stars of that class within the reach, from rounded local densities and a simple disc model (order of magnitude).
 - **Limit:** the 95 % Poisson upper limit for 63,696 events divided by the stars searched, treating every unexplained source as possibly real. The real limit is likely lower, since most unexplained sources are galaxies.
+- **Known losses, not in the table:** the colour cut removes many 200 K shells that are undetected in W1 and W2, and the 2MASS cut removes nearby 600 K shells (within about 180 pc for an M dwarf). For a Sun-like star at 200 K, depth, chance Gaia matches and the colour cut together weaken the limit from 1.4e-4 to roughly 4e-4 to 5e-4.
+- **Colour test:** 38,720 of the 39,698 clean sources pass only a fit with two temperatures, which almost any four-band spectrum can match. 978 fit a single temperature.
 - Assumptions that would weaken the limit: shells colder than ~200 K (not seen in W3), partly enclosed stars leaking enough light for Gaia, and mid-IR extinction and confusion in the inner Galactic plane, which the reach ignores.
 
 ## Confidence
-The counts are computed. The limits are order-of-magnitude, because the star counts use rounded densities and there has been no injection test. The statement that no candidate survives covers only the sources vetted so far (the 105 brightest clean sources); the other ~39,600 clean sources are counted as possibly real in the limit rather than vetted.
+The counts are computed. The limits are order-of-magnitude, because the star counts use rounded densities and there has been no injection test. The statement that no candidate survives covers only the sources vetted so far (about 100 of the clean ones); the other ~39,600 clean sources are counted as possibly real in the limit rather than vetted.
 
 ## Left out
 - Units cover the whole sky, but the Galactic plane (|b| < 5°) is flagged throughout, and limits there are weaker than the table implies.
@@ -126,4 +125,4 @@ The counts are computed. The limits are order-of-magnitude, because the star cou
 Code: github.com/troymessinger/technosignature-search at commit 4325821 (pipeline/track_d/, workflow `dark-spheres.yml`, dispatch only, with inputs `redo` and `optical_max`). Each unit is an RA x Dec box (D-000 to D-111); results are in results/track_d/units/, and the aggregate in results/track_d/summary.json (attached). Archive queries run in GitHub Actions; a re-run queries the archives live.
 
 ## Corrections
-None yet.
+- **2026-12-23:** "No surviving candidate after vetting" overstated the check: about 100 of 39,698 clean sources were vetted, and 11 of the 105 brightest were missed. The limits assume every shell within reach would be found. Estimated losses weaken the 200 K Sun-like limit from 1.4e-4 to roughly 4e-4 to 5e-4. The 2MASS cut also removes nearby hot (600 K) shells. Only 978 clean sources fit a single temperature. Carrigan (2009), an earlier whole-sky IRAS search for fully enclosed spheres, is now cited.

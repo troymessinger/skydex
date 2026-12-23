@@ -2,12 +2,8 @@
 id: clarke-belt-limits-442-kepler-tess-planets
 name: Clarke-belt limits for 442 transiting planets
 batch_count: 442
-short_description: No satellite-belt shoulders in Kepler and TESS transits of 442 planets; belts above ~4e8 km² ruled out
-claim: 'A search of Kepler and TESS transit light curves of 779 transiting planets that are probably not tidally locked, for
-  the pre-ingress and post-egress shoulders a dense geosynchronous satellite belt would add (Socas-Navarro 2018), finds no
-  shoulder at 5 sigma or more that survives vetting; for the 442 planets with at least 6 transits and a passing
-  injection test, no shoulder exceeds 3.9 sigma, and the 95 % upper limits on the belt''s total cross-section have a median
-  of 4.4e8 km² and reach 4.9e7 km² (Kepler-62 e).'
+short_description: No satellite-belt shoulders in Kepler and TESS transits of 442 planets; median limit 2.5e9 km² for a 24 h day
+claim: 'A search of Kepler and TESS transit light curves of 779 transiting planets that are probably not tidally locked, for the pre-ingress and post-egress shoulders a dense geosynchronous satellite belt would add (Socas-Navarro 2018), finds no shoulder at 5 sigma or more that survives vetting. For the 442 planets with at least 6 transits and a passing injection test, the 95 % upper limits on the belt''s total cross-section depend strongly on the assumed belt radius: for a planet rotating once in 24 h the median is 2.5e9 km² (440 planets), and at the most favourable of the 10 radii tried it is 4.4e8 km². Belts injected at 5 sigma come back at a median of 2.2 sigma, so the 5-sigma threshold can miss belts of that strength.'
 claim_type: null-result
 kind: technosignature-null-result
 moving: false
@@ -36,7 +32,7 @@ summary_rows:
   - label: solid limits (>= 6 transits, injection passed)
     value: "442 (406 Kepler, 36 TESS)"
   - label: median / best 95 % limit on belt cross-section
-    value: "4.4e8 km² / 4.9e7 km² (Kepler-62 e)"
+    value: "2.5e9 / 1.3e8 km² (24 h rotation); 4.4e8 / 4.9e7 km² (most favourable radius)"
   - label: flags at >= 5 sigma
     value: "3, all rejected in vetting"
 
@@ -44,7 +40,7 @@ viewer_data:
   export_pill: "No Clarke belts in 442 planets"
   plot:
     mode: scatter
-    title: "95 % upper limit on belt cross-section vs number of transits (units with >= 6 transits, injection passed)"
+    title: "95 % upper limit on belt cross-section at the most favourable radius vs number of transits (units with >= 6 transits, injection passed)"
     x_label: "Transits used"
     y_label: "95 % upper limit on belt cross-section (km²)"
     x_log: true
@@ -74,10 +70,11 @@ data:
   usage_rules: "Public archive data."
 
 known_check:
-  date: "2026-12-13"
+  date: "2026-12-23"
   sources:
     - "Skydex: clarke-exobelt-opacity-limits-kepler-tess (@pmcao, Anna Cao, Alex Cao, 2026-12-11) sets limits for 27 planets with shifted-phase controls; this entry is an independent, larger search with a different method"
     - "Literature: Socas-Navarro (2018, ApJ 855, 110) proposed the signature; we know of no earlier search of hundreds of planets"
+    - "Sallmen, Korpela & Crawford-Taylor (2019, AJ 158, 258): with limb darkening, belts must be much denser than first estimated to be detectable, and synchronous belts are unstable around planets in the habitable zones of M stars"
   result: "Overlaps with the 27-planet Skydex entry for some planets (e.g. Kepler-438 b, LHS 1140 b); not a duplicate. This was a quick literature check, not a full review."
 
 reported_to: "not yet"
@@ -101,7 +98,7 @@ reported_to: "not yet"
 - **Assumptions:** belt edge-on in the orbital plane, optically thin (no mutual shadowing), circular orbits, masses from the archive or Chen & Kipping (2017). Detrending leaves a floor of about 1e-5 in s.
 
 ## Confidence
-Counts and limits are computed. Confidence that no belt is present is limited by the caveats below; it is a judgment call that the solid-set limits are within a factor of ~2 of right.
+Counts and limits are computed. Confidence that no belt is present is limited by the caveats below; the limits also depend on the unknown belt radius: across the 10 radii tried, the worst and best limits for one planet differ by a median factor of 36.
 
 ## Left out
 - **93 units with fewer than 6 transits:** their significances and limits are too optimistic, because time slides in vetting put the true spread at 3-9x white noise and no matching red-noise correction is applied. They are in catalog.csv but not in the headline numbers.
@@ -118,4 +115,4 @@ Counts and limits are computed. Confidence that no belt is present is limited by
 Code: github.com/troymessinger/technosignature-search at commit 4325821 (pipeline/track_b, track_b_version b0.2.0; workflow run-clarke.yml, dispatch only). One unit per planet (B-0000 to B-0851, ranked by expected sensitivity); per-unit JSON in results/clarke/, summary in results/clarke/SUMMARY.md. Vetting: technosignature-search PR #18.
 
 ## Corrections
-None yet.
+- **2026-12-23:** The published limits (median 4.4e8 km², best 4.9e7 km²) were quoted at the most favourable of 10 trial belt radii for each planet, without saying so. For a planet with a 24-hour day the median is 2.5e9 km² and the best 1.3e8 km² (Kepler-27 b). The injection test checked only that the injected amplitude was recovered. In significance, belts injected at 5 sigma return at a median of 2.2 sigma, and 34 of 442 reach 5 sigma. The injections were made at the middle trial radius, not at the radius of the quoted limit. The claim, summary and confidence text now say this. A re-run with a better detection test is planned. Sallmen et al. (2019), who found such belts harder to detect than first estimated, are now cited.

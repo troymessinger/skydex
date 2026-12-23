@@ -1,14 +1,9 @@
 ---
 id: harps-odd-elements-tc-pm-th-u-null
-name: No unexplained technetium, promethium, thorium or uranium lines in 4,591 HARPS stars
-batch_count: 4591
+name: No unexplained technetium, promethium, thorium or uranium lines in about 4,250 HARPS stars
+batch_count: 4259
 short_description: Twin-comparison search of public HARPS spectra finds no star with unexplained Tc, Pm, Th or U lines
-claim: 'A search of the best public HARPS spectrum of 4,800 stars (4,591 scored) for excess absorption at lines of technetium,
-  promethium, thorium and uranium, each star compared with its 30 nearest spectral twins rather than with a model atmosphere,
-  finds no candidate: the 12 element-level excesses are all in 11 stars that are also anomalous at more than 10 % of random
-  control wavelengths, so none is isolated to these elements. Injecting synthetic lines into every real spectrum shows that
-  a 40 mÅ line at each listed line would have been found in 69 % (Tc) and 73 % (Th) of 3,816 and 3,409 unflagged stars, and
-  in about 40 % for Pm and U; 20 mÅ lines are found about half the time for Tc and Th.'
+claim: 'A search of the best public HARPS spectrum of about 4,250 stars for excess absorption at lines of technetium, promethium, thorium and uranium, each star compared with its 30 nearest spectral twins rather than with a model atmosphere, finds no candidate: the 12 element-level excesses are all in 11 stars that are also anomalous at more than 10 % of random control wavelengths, so none is isolated to these elements. Injecting synthetic lines into every real spectrum shows that a 40 mÅ line at each listed line would have been found in 69 % (Tc) and 73 % (Th) of the unflagged stars, and in about 40 % for Pm and U. Recovery is above 90 % for Tc and Th in stars with narrow lines (8-12 km/s) and close to zero above 20 km/s.'
 claim_type: null-result
 kind: technosignature-null-result
 moving: false
@@ -33,7 +28,8 @@ identifiers: []
 
 summary_rows:
   - label: stars with HARPS S/N ≥ 50 / scored / no blocking flag
-    value: "4,800 / 4,591 / 3,816 (Tc), 3,409 (Pm, Th, U)"
+    value: "4,432 / 4,259 / 3,816 (Tc), 3,409 (Pm, Th, U)"
+    dim: "after removing 368 Moon spectra; the last two counts still include about 12"
   - label: element-level excesses / candidates
     value: "12 / 0"
     dim: "all 12 also odd at > 10 % of random control wavelengths"
@@ -44,7 +40,7 @@ summary_rows:
     value: "15.5 / 12.4 / 14.0 / 16.6 mÅ"
 
 viewer_data:
-  export_pill: "No odd-element stars in 4,591 HARPS spectra"
+  export_pill: "No odd-element stars in 4,259 HARPS spectra"
   plot:
     mode: scatter
     title: "Fraction of unflagged stars in which an injected line would have been found"
@@ -79,10 +75,11 @@ data:
   usage_rules: "Public archive data (proprietary spectra excluded)."
 
 known_check:
-  date: "2026-12-21"
+  date: "2026-12-23"
   sources:
     - "Skydex findings (main at c301e218, text search for technetium, promethium, fissile, nuclear waste, Przybylski, HD 101065): no entry searches stellar spectra for Tc, Pm, Th or U as a technosignature. Related: rare-earth-rich Ap stars in GALAH (galah-dr4-four-przybylski-star-analogs, galah-dr4-seven-przybylski-star-analogs, bps-cs-22959-0126-and-ree-ap-r2-survey), which are natural look-alikes, and laser-line searches of ESO spectra (eso-espresso-harps-40star-laser-limits, eso-keplerian-orbital-laser-1001-spectra), which look for emission rather than absorption"
     - "Literature known to us: Tc in AGB/S stars (e.g. Little, Little-Marenin & Bauer 1987; Uttenthaler et al. 2007); Przybylski's star Pm/actinide claims (Cowley et al. 2004; Fivet et al. 2007) and the 2023 re-analysis (arXiv:2304.13623) finding every tested Pm line blended; Whitmire & Wright (1980) proposed fissile-waste dumping into stars as a technosignature"
+    - "arXiv:2308.04479 re-examines technetium in Przybylski's star; Fields & Goodman 2025 (arXiv:2508.08628) searched HARPS archive spectra of 2,821 stars for laser lines, not for elements; arXiv:2612.32630 (December 2026) discusses polluting one's own star as a beacon (found by title, not read)"
   result: "We know of no published survey-scale search of high-resolution archival spectra for unexplained Tc, Pm or actinide lines. This was a quick literature check, not a full review."
 
 reported_to: "not yet"
@@ -102,7 +99,7 @@ reported_to: "not yet"
 - Median 5σ single-line equivalent-width limits: Tc 15.5, Pm 12.4, Th 14.0, U 16.6 mÅ (10th–90th percentile about 7–66 mÅ).
 
 ## Inferred
-- An unflagged HARPS star (mostly nearby FGK dwarfs from planet searches) carrying ~40 mÅ lines of Tc or Th would most likely have been found; Pm and U need stronger lines because they have fewer or more blended lines.
+- An unflagged HARPS star (mostly nearby FGK dwarfs from planet searches) carrying ~40 mÅ lines of Tc or Th would most likely have been found if its lines are narrower than about 12 km/s; above 20 km/s almost none would be. Pm and U need stronger lines because they have fewer or more blended lines.
 - Equivalent widths are not converted to abundances; that needs model atmospheres.
 
 ## Confidence
@@ -110,7 +107,11 @@ The counts, limits and injection fractions are computed directly by the pipeline
 
 ## Left out
 - UVES and FEROS spectra (more hot and evolved stars), odd isotope ratios, and Pu and heavier actinides (no lines clean enough at HARPS resolution).
+- 115 stars whose good velocities were replaced by Gaia's when the two disagreed. Their windows probably miss the lines; 58 are counted in the Tc limits.
 - 1,129 stars whose velocity could not be checked independently are kept in the limits.
 
 ## Open questions
 - A model-atmosphere analysis of the 11 odd-everywhere stars with element passes, and of Przybylski's star with the same twins.
+
+## Corrections
+- **2026-12-23:** 368 of the 4,800 targets, named "Tycho" in the archive, are spectra of the Moon, not stars; 332 of them had been scored. At most 4,259 stars were scored. About 12 of the Moon spectra are in the limits, so the percentages barely change. The completeness figures averaged two very different groups: narrow-lined stars (over 90 % for Tc and Th) and broad-lined stars (near zero). 115 stars were measured with a wrong velocity and need re-measuring.

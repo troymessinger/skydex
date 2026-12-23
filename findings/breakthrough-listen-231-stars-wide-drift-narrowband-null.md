@@ -2,12 +2,8 @@
 id: breakthrough-listen-231-stars-wide-drift-narrowband-null
 name: Wide-drift narrowband search of 230 nearby stars in Breakthrough Listen Green Bank data
 batch_count: 230
-short_description: No narrowband signal in 1399-1428 MHz toward 230 nearby stars, drifts to ±200 nHz; EIRP limits 4e9-3.5e12 W
-claim: 'A re-search of public Breakthrough Listen Green Bank L-band data (231 ABACAD cadences, 230 stars within 53 pc from the
-  Price et al. 2020 sample) over 1398.9-1428.2 MHz, with drift rates to ±200 nHz (about ±280 Hz/s) and a statistic for
-  tones on in only 1-2 of 16 integrations, finds no narrowband signal that is in at least two ON scans, absent from all OFF
-  scans and survives vetting: all 16 such events are interference. At SNR 15 (99 % of injected tones with |drift| <= 10 Hz/s
-  recovered) the EIRP limits are 4.2e9 W (Barnard''s star) to 3.5e12 W, median 5.5e11 W.'
+short_description: No narrowband signal in 2 or more ON scans, 1399-1428 MHz, toward 230 stars; EIRP limits 4e9-3.5e12 W below 0.15 Hz/s
+claim: 'A re-search of public Breakthrough Listen Green Bank L-band data (231 ABACAD cadences, 230 stars within 53 pc from the Price et al. 2020 sample) over 1398.9-1428.2 MHz, with drift rates to ±200 nHz (about ±280 Hz/s) and a statistic for tones on in only 1-2 of 16 integrations, finds no narrowband signal that is in at least two ON scans, absent from all OFF scans and survives vetting: of 16 such events, 12 are interference and 4 are probable interference. At SNR 15 the EIRP limits for signals drifting slower than 0.15 Hz/s are 4.2e9 W (Barnard''s star) to 3.5e12 W, median 5.5e11 W. Faster drifts smear across channels and weaken them: the median is 1.4e12 W at 1 Hz/s and 4.4e12 W at 10 Hz/s.'
 claim_type: null-result
 kind: technosignature-null-result
 moving: false
@@ -36,15 +32,15 @@ summary_rows:
   - label: band, channel width, drift range
     value: "1398.9-1428.2 MHz, 2.8 Hz, ±200 nHz (±280 Hz/s)"
   - label: events in >= 2 ON scans and no OFF scan
-    value: "16, all rejected as interference"
-  - label: EIRP limit (SNR 15), min / median / max
+    value: "16: 12 interference, 4 probable interference"
+  - label: EIRP limit (SNR 15, |drift| < 0.15 Hz/s), min / median / max
     value: "4.2e9 / 5.5e11 / 3.5e12 W"
 
 viewer_data:
   export_pill: "No narrowband signal toward 230 stars"
   plot:
     mode: scatter
-    title: "Minimum detectable EIRP (SNR 15, |drift| <= 10 Hz/s) vs distance, 230 stars"
+    title: "Minimum detectable EIRP (SNR 15, |drift| < 0.15 Hz/s) vs distance, 230 stars"
     x_label: "Distance (pc, Hipparcos)"
     y_label: "EIRP limit (W)"
     x_log: true
@@ -74,11 +70,13 @@ data:
   usage_rules: "Public archive data; cite Breakthrough Listen (Lebofsky et al. 2019, Price et al. 2020)."
 
 known_check:
-  date: "2026-12-15"
+  date: "2026-12-23"
   sources:
     - "Price et al. (2020, AJ 159, 86) searched these 1327-star data with turboSETI, |drift| <= 4 Hz/s, and found no signal; this entry re-searches part of the same data with a wider drift range, an intermittent-tone statistic and a direct OFF-scan test, over a narrower band"
+    - "Later searches of overlapping Breakthrough Listen Green Bank data, none with a confirmed signal: Ma et al. 2023 (Nat. Astron.; 820 stars, deep learning), Painter et al. 2025 (AJ, 10.3847/1538-3881/adbc5e; 2,623 stars, drifts to about 4 Hz/s), Pardo et al. 2025 (AJ, 10.3847/1538-3881/add52b; anomaly detection)"
+    - "Sheikh et al. 2023 (AJ 165, 61) searched drifts to 614 Hz/s at 1.1-1.9 GHz, for 12 Kepler systems; wide-drift searches are not new in themselves"
     - "Skydex: breakthrough-listen-soi-rfi-battery (published Breakthrough Listen signals of interest re-checked for interference) and breakthrough-listen-hz-maser-null (masers, 24 files); neither is a wide-drift search of these cadences"
-  result: "Not a duplicate: a different method on a subset of the Price et al. data. Quick check only, not a full literature review."
+  result: "Not a duplicate: a different method on a subset of the Price et al. data, which others have also re-searched. Quick check only, not a full literature review."
 
 reported_to: "not yet"
 ---
@@ -86,7 +84,7 @@ reported_to: "not yet"
 ## Evidence
 - **Method:** each cadence is read one 2.9 MHz coarse channel at a time and normalised with robust per-block bandpass and noise estimates. It is then searched for drifting tones at full resolution up to 1 channel per integration, and with boxcars of 2^L channels for faster drifts, up to ±200 nHz. Along every track the search keeps the summed SNR (threshold 10) and the sum of the two brightest integrations (robust z >= 10). Each ON hit is extrapolated to the other five scans and measured there directly. From r0.2.0 on, OFF scans are also searched over the whole range the signal could have wandered to.
 - **Known signal:** the public Voyager 1 cadence (R-CHECK-VOYAGER1) gives Voyager's carrier as an ON-only event at SNR ~970.
-- **Injection test:** tones are injected into real ON scans of every cadence (about 230 per bin over the 231 cadences). Continuous tones at SNR 15 are recovered at 99 % for |drift| < 1 Hz/s and 99 % for 1-10 Hz/s. Between 10 and 100 Hz/s recovery is 83 % at SNR 15 and 95 % at SNR 50. Above 100 Hz/s it is 12 % at SNR 10, so the stated limits apply only to |drift| <= 10 Hz/s.
+- **Injection test:** tones are injected into real ON scans of 229 of the 231 cadences, in one 0.7 MHz slice near 1428 MHz and at one or two fixed drift rates per bin. Continuous tones at SNR 15 are recovered at 99 % for |drift| < 1 Hz/s and 99 % for 1-10 Hz/s. Between 10 and 100 Hz/s recovery is 83 % at SNR 15 and 95 % at SNR 50. Above 100 Hz/s it is 12 % at SNR 10, so no limit is given above 10 Hz/s. The injected SNR is quoted after smearing, so the power limits must be raised for drifting signals (see Inferred).
 - **Vetting of all 16 events seen in >= 2 ON scans and no OFF scan** (radio-vet plots in technosignature-search results/radio/vetting/, reasons in results/vetting.json):
   - 6 are also in OFF scans of their own cadence or in other stars' scans from the same session.
   - 6 recur at the same frequency (within 2 kHz) toward 3-22 other stars. Two of these are exactly 1406.2500 MHz.
@@ -101,8 +99,8 @@ reported_to: "not yet"
 - Per-cadence table in the attached limits.csv.
 
 ## Inferred
-- **EIRP limit:** EIRP_min = 4 pi d^2 S_min dnu, with S_min = SNR SEFD/dnu sqrt(dnu/(2 t)), SEFD = 10 Jy (as in Enriquez et al. 2017 and Price et al. 2020) and SNR = 15.
-- **For scale:** the old Arecibo planetary radar had an EIRP of about 2e13 W. A transmitter like it, aimed at Earth and drifting less than 10 Hz/s in this band, would have been seen toward every star searched.
+- **EIRP limit:** EIRP_min = 4 pi d^2 S_min dnu, with S_min = SNR SEFD/dnu sqrt(dnu/(2 t)), SEFD = 10 Jy (as in Enriquez et al. 2017 and Price et al. 2020) and SNR = 15. This holds below about 0.15 Hz/s. A faster signal crosses more than one channel per integration, and the limit rises by sqrt(drift / 0.158 Hz/s): 2.5 times at 1 Hz/s, 8 times at 10 Hz/s.
+- **For scale:** the old Arecibo planetary radar had an EIRP of about 2e13 W. A transmitter like it, aimed at Earth and drifting less than about 4 Hz/s in this band, would have been seen toward every star with a limit, outside channels flooded by interference. Two cadences, R-0074 and R-0154, were flooded in every channel, so their limits are not reliable.
 
 ## Confidence
 The counts and limits are computed. Whether the 16 vetted events are interference is a judgment, based on the checks listed with each one. The EIRP limits assume SEFD = 10 Jy and a tone one channel wide, so they are good to within a factor of ~2. Many of these data were recorded with 2-bit sampling, which this pipeline does not correct for.
@@ -123,4 +121,4 @@ The counts and limits are computed. Whether the 16 vetted events are interferenc
 Code: github.com/troymessinger/technosignature-search at commit 7a23ce5 (pipeline/track_r; workflows run-radio, radio-vet, radio-limits). One unit per cadence (R-0000 to R-0230, work_units/track_r_units.json). Per-unit JSON is in results/radio/, the summary in results/radio/SUMMARY.md, and the limits in results/radio/limits.json.
 
 ## Corrections
-None yet.
+- **2026-12-23:** The EIRP limits left out the loss when a drifting signal smears across channels, although the entry applied them to drifts up to 10 Hz/s. As published they hold only below about 0.15 Hz/s; they are 2.5 times higher at 1 Hz/s and 8 times higher at 10 Hz/s. The injection test covered 229 cadences in one 0.7 MHz slice, not the whole band of all 231. Four of the 16 events (R-0000, two in R-0017, R-0159) are probable interference rather than shown to be. 38 channels were flooded with interference, including every channel of R-0074 and R-0154, whose limits should not be used. Four later searches of similar data (2023-2025) are now cited.
